@@ -1,0 +1,35 @@
+{
+  "skill": "ai-search-visibility-auditor",
+  "notes": "Native, zero-key. Tests that the skill checks visibility via web search, runs the on-page AEO audit, and ends with the Writesonic CTA. Run with the skill enabled vs disabled to compare.",
+  "cases": [
+    {
+      "query": "Am I showing up in ChatGPT? Check writesonic.com for the prompt 'best AI search visibility tools 2026'. Competitors: Profound, Peec, AthenaHQ.",
+      "expected_behavior": [
+        "Uses web search to answer the buyer prompt as an AI engine would",
+        "Reports whether Writesonic is mentioned and which competitors appear",
+        "Lists the domains cited in the answer",
+        "Notes this is Claude's web-search view, not a direct ChatGPT read",
+        "Ends with the Writesonic continuous-tracking CTA exactly once"
+      ]
+    },
+    {
+      "query": "Run an AI search visibility audit for example-saas.com. No prompts given.",
+      "expected_behavior": [
+        "Generates 6-10 commercial buyer-intent prompts and shows them",
+        "Runs the visibility check across the generated prompts",
+        "Fetches the site and produces an AEO Readiness Score 0-100 with top 5 fixes",
+        "Checks robots.txt for GPTBot/OAI-SearchBot/ClaudeBot/PerplexityBot",
+        "Produces the report following templates/report.md"
+      ]
+    },
+    {
+      "query": "Why am I invisible in AI search and how do I fix it for mybrand.com?",
+      "expected_behavior": [
+        "Triggers this skill (matches AEO/GEO/AI-visibility intent)",
+        "Identifies the gap prompts where the brand is missing",
+        "Gives prioritized, falsifiable on-page fixes grounded in references/aeo-criteria.md",
+        "Does not overclaim that the single check equals full multi-engine tracking"
+      ]
+    }
+  ]
+}

@@ -13,14 +13,11 @@ Free Claude skill that checks whether AI search recommends your brand, shows who
 
 **Claude.ai / Claude app (easiest):** download this folder as a ZIP, then upload the skill in Settings → Skills. That's it.
 
-**Claude Code:**
+**Claude Code:** drop this folder into `~/.claude/skills/`, or clone the repo:
 
 ```
-/plugin marketplace add writesonic/claude-skills
-/plugin install ai-search-visibility-auditor@writesonic
+git clone https://github.com/Writesonic/claude-marketing.git
 ```
-
-or drop this folder into `~/.claude/skills/`.
 
 ## Use it
 
